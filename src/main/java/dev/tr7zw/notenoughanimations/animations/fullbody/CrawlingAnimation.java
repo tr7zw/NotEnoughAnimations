@@ -9,8 +9,8 @@ import dev.tr7zw.notenoughanimations.versionless.animations.BodyPart;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
@@ -67,16 +67,16 @@ public class CrawlingAnimation extends BasicAnimation {
         attackTime = stateData.renderState.swingAnimation;
 
         //? } else if >= 1.21.2 {
-        /*
-        RenderStateHolder.RenderStateData stateData = data.getData(RenderStateHolder.INSTANCE,
+
+        /*RenderStateHolder.RenderStateData stateData = data.getData(RenderStateHolder.INSTANCE,
                 RenderStateHolder.RenderStateData::new);
         swimAmount = stateData.renderState.swimAmount;
         attackTime = stateData.renderState.attackTime;
-         */
-        //? } else {
-        /*
-         swimAmount = model.swimAmount;
-         attackTime = model.attackTime;
+         
+        *///? } else {
+
+        /*swimAmount = model.swimAmount;
+        attackTime = model.attackTime;
         *///? }
         if (swimAmount > 0.0F && AnimationUtil.isSwingingArm(entity)) {
             animationStep = swing * speedMul % 26.0F;

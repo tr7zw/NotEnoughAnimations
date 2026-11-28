@@ -10,8 +10,8 @@ import dev.tr7zw.notenoughanimations.versionless.animations.BodyPart;
 import net.minecraft.world.entity.animal.equine.*;
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.world.entity.animal.horse.*;
+
+/*import net.minecraft.world.entity.animal.horse.*;
 import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -71,8 +71,8 @@ public class HorseAnimation extends BasicAnimation {
 
                 float rotation = -Mth.cos(horse.walkAnimation.position() * 0.3f);
                 //? } else {
-                /*
-                 float rotation = -Mth.cos(horse.animationPosition * 0.3f);
+
+                /*float rotation = -Mth.cos(horse.animationPosition * 0.3f);
                 *///? }
                 rotation *= 0.1;
                 AnimationUtil.applyArmTransforms(model, arm, -1.1f - rotation, -0.2f, 0.3f);

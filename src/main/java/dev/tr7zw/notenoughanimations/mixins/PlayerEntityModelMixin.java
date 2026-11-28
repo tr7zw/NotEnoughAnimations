@@ -17,8 +17,8 @@ import net.minecraft.client.model.HumanoidModel;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
 
@@ -28,17 +28,17 @@ import net.minecraft.client.player.AbstractClientPlayer;
 public abstract class PlayerEntityModelMixin
         extends HumanoidModel<net.minecraft.client.renderer.entity.state.AvatarRenderState> {
     //? } else if >= 1.21.2 {
-    /*
-     public abstract class PlayerEntityModelMixin extends HumanoidModel<net.minecraft.client.renderer.entity.state.AvatarRenderState> {
+
+    /*public abstract class PlayerEntityModelMixin extends HumanoidModel<net.minecraft.client.renderer.entity.state.AvatarRenderState> {
     *///? } else {
-    /*
-     public abstract class PlayerEntityModelMixin<T extends net.minecraft.world.entity.LivingEntity> extends HumanoidModel<T> {
+
+    /*public abstract class PlayerEntityModelMixin<T extends net.minecraft.world.entity.LivingEntity> extends HumanoidModel<T> {
     *///? }
 
     @Unique
     //? if >= 1.21.2 && < 1.21.9 {
-    /*
-     private static final String SETUP_ANIM_METHOD = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V";
+
+    /*private static final String SETUP_ANIM_METHOD = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V";
     *///? } else {
 
     private static final String SETUP_ANIM_METHOD = "setupAnim";
@@ -50,8 +50,8 @@ public abstract class PlayerEntityModelMixin
         super(null);
         //? } else {
 
-        // super(0);
-        //? }
+        /*super(0);
+        *///? }
 
     }
 
@@ -63,9 +63,9 @@ public abstract class PlayerEntityModelMixin
 
             net.minecraft.client.renderer.entity.state.AvatarRenderState state,
             //? } else {
-            /*
-                     net.minecraft.client.renderer.entity.state.AvatarRenderState  state,
-                    *///? }
+
+            /*net.minecraft.client.renderer.entity.state.AvatarRenderState  state,
+            *///? }
             CallbackInfo info) {
         if (state == null || !(state instanceof ExtendedLivingRenderState)) {
             return;
@@ -81,12 +81,12 @@ public abstract class PlayerEntityModelMixin
             return;
         }
         //? } else {
-        /*
-         public void setupAnimHEAD(T livingEntity, float limbSwing, float limbSwingAmount, float ageInTicks,
-                float netHeadYaw, float headPitch, CallbackInfo info) {
-            PlayerModel<AbstractClientPlayer> model = (PlayerModel<AbstractClientPlayer>) (Object) this;
-            if (!(livingEntity instanceof AbstractClientPlayer)) return;
-            AbstractClientPlayer player = (AbstractClientPlayer) livingEntity;
+
+        /*public void setupAnimHEAD(T livingEntity, float limbSwing, float limbSwingAmount, float ageInTicks,
+               float netHeadYaw, float headPitch, CallbackInfo info) {
+           PlayerModel<AbstractClientPlayer> model = (PlayerModel<AbstractClientPlayer>) (Object) this;
+           if (!(livingEntity instanceof AbstractClientPlayer)) return;
+           AbstractClientPlayer player = (AbstractClientPlayer) livingEntity;
         *///? }
         NEAnimationsLoader.INSTANCE.playerTransformer.preUpdate(player, model, limbSwing, info);
     }
@@ -99,9 +99,9 @@ public abstract class PlayerEntityModelMixin
 
             net.minecraft.client.renderer.entity.state.AvatarRenderState state,
             //? } else {
-            /*
-                     net.minecraft.client.renderer.entity.state.AvatarRenderState  state,
-                    *///? }
+
+            /*net.minecraft.client.renderer.entity.state.AvatarRenderState  state,
+            *///? }
             CallbackInfo info) {
         float limbSwing = state.walkAnimationPos; // makes total sense :thumbs_up:
         PlayerModel model = (PlayerModel) (Object) this;
@@ -114,13 +114,13 @@ public abstract class PlayerEntityModelMixin
             return;
         }
         //? } else {
-        /*
-         @Inject(method = "setupAnim", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/geom/ModelPart;copyFrom(Lnet/minecraft/client/model/geom/ModelPart;)V", ordinal = 0))
-         public void setupAnim(T livingEntity, float limbSwing, float limbSwingAmount, float ageInTicks,
-                float netHeadYaw, float headPitch, CallbackInfo info) {
-            PlayerModel<AbstractClientPlayer> model = (PlayerModel<AbstractClientPlayer>) (Object) this;
-            if (!(livingEntity instanceof AbstractClientPlayer)) return;
-            AbstractClientPlayer player = (AbstractClientPlayer) livingEntity;
+
+        /*@Inject(method = "setupAnim", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/geom/ModelPart;copyFrom(Lnet/minecraft/client/model/geom/ModelPart;)V", ordinal = 0))
+        public void setupAnim(T livingEntity, float limbSwing, float limbSwingAmount, float ageInTicks,
+               float netHeadYaw, float headPitch, CallbackInfo info) {
+           PlayerModel<AbstractClientPlayer> model = (PlayerModel<AbstractClientPlayer>) (Object) this;
+           if (!(livingEntity instanceof AbstractClientPlayer)) return;
+           AbstractClientPlayer player = (AbstractClientPlayer) livingEntity;
         *///? }
         NEAnimationsLoader.INSTANCE.playerTransformer.updateModel(player, model, limbSwing, info);
     }
@@ -133,9 +133,9 @@ public abstract class PlayerEntityModelMixin
 
             net.minecraft.client.renderer.entity.state.AvatarRenderState state,
             //? } else {
-            /*
-                     net.minecraft.client.renderer.entity.state.AvatarRenderState state,
-                    *///? }
+
+            /*net.minecraft.client.renderer.entity.state.AvatarRenderState state,
+            *///? }
             CallbackInfo info) {
         AbstractClientPlayer player = null;
         if (((ExtendedLivingRenderState) state).getEntity() != null
@@ -147,12 +147,12 @@ public abstract class PlayerEntityModelMixin
         }
         PlayerData data = (PlayerData) player;
         //? } else {
-        /*
-         public void setupAnimEnd(T livingEntity, float limbSwing, float limbSwingAmount, float ageInTicks,
-                float netHeadYaw, float headPitch, CallbackInfo info) {
-            if (!(livingEntity instanceof PlayerData)) return;
-            PlayerData data = (PlayerData) livingEntity;
-            AbstractClientPlayer player = (AbstractClientPlayer) livingEntity;
+
+        /*public void setupAnimEnd(T livingEntity, float limbSwing, float limbSwingAmount, float ageInTicks,
+               float netHeadYaw, float headPitch, CallbackInfo info) {
+           if (!(livingEntity instanceof PlayerData)) return;
+           PlayerData data = (PlayerData) livingEntity;
+           AbstractClientPlayer player = (AbstractClientPlayer) livingEntity;
         *///? }
         if (data.getPoseOverwrite() != null) {
             player.setPose(data.getPoseOverwrite());

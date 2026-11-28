@@ -14,8 +14,8 @@ import net.minecraft.client.model.HumanoidModel.ArmPose;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -58,20 +58,20 @@ public class AnimationUtil {
         //? if >= 26.3 {
         return player.isSwinging();
         //? } else {
-        /*
-        return player.swinging;
-         */
-        //? }
+
+        /*return player.swinging;
+         
+        *///? }
     }
 
     public static InteractionHand getSwingingHand(AbstractClientPlayer player) {
         //? if >= 26.3 {
         return player.getCurrentSwing().hand();
         //? } else {
-        /*
-        return player.swingingArm;
-         */
-        //? }
+
+        /*return player.swingingArm;
+         
+        *///? }
     }
 
     public static boolean isSwingingArm(AbstractClientPlayer player, BodyPart arm) {
@@ -115,8 +115,8 @@ public class AnimationUtil {
                     return ArmPose.SPEAR;
                 }
                 //? } else {
-                /*
-                if (useAction == useAction.SPEAR) {
+
+                /*if (useAction == useAction.SPEAR) {
                     return ArmPose.THROW_SPEAR;
                 }
                 *///? }
@@ -153,8 +153,8 @@ public class AnimationUtil {
 
         return useAction == useAction.SPEAR || useAction == useAction.TRIDENT;
         //? } else {
-        /*
-        return useAction == useAction.SPEAR;
+
+        /*return useAction == useAction.SPEAR;
         *///? }
     }
 
@@ -211,8 +211,8 @@ public class AnimationUtil {
     public static void setHeadYRot(PlayerModel model, float value) {
         model.head.yRot = value;
         //? if < 1.21.3 {
-        /*
-         model.hat.yRot = value;
+
+        /*model.hat.yRot = value;
         *///? }
     }
 

@@ -21,24 +21,24 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 //? } else {
 
-// import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
-//? }
+/*import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+*///? }
 
 //? if >= 1.21.9 {
 
 @Mixin(net.minecraft.client.renderer.entity.player.AvatarRenderer.class)
 //? } else {
-/*
- @Mixin(net.minecraft.client.renderer.entity.player.PlayerRenderer.class)
+
+/*@Mixin(net.minecraft.client.renderer.entity.player.PlayerRenderer.class)
 *///? }
    //? if >= 1.21.2 {
 
 public abstract class PlayerRendererMixin
         extends LivingEntityRenderer<AbstractClientPlayer, HumanoidRenderState, HumanoidModel<HumanoidRenderState>> {
     //? } else {
-    /*
-     public abstract class PlayerRendererMixin
-            extends LivingEntityRenderer<AbstractClientPlayer, net.minecraft.client.model.PlayerModel<AbstractClientPlayer>> {
+
+    /*public abstract class PlayerRendererMixin
+           extends LivingEntityRenderer<AbstractClientPlayer, net.minecraft.client.model.PlayerModel<AbstractClientPlayer>> {
     *///? }
 
     //? if >= 1.21.9 {
@@ -47,28 +47,28 @@ public abstract class PlayerRendererMixin
         super(context, model, shadowRadius);
     }
     //? } else if >= 1.21.2 {
-    /*
-     public PlayerRendererMixin(Context context, net.minecraft.client.model.HumanoidModel model, float shadowRadius) {
-        super(context, model, shadowRadius);
-     }
+
+    /*public PlayerRendererMixin(Context context, net.minecraft.client.model.HumanoidModel model, float shadowRadius) {
+       super(context, model, shadowRadius);
+    }
     *///? } else if >= 1.17.0 {
-    /*
-     public PlayerRendererMixin(Context context, net.minecraft.client.model.PlayerModel<AbstractClientPlayer> entityModel, float f) {
-        super(context, entityModel, f);
-     }
+
+    /*public PlayerRendererMixin(Context context, net.minecraft.client.model.PlayerModel<AbstractClientPlayer> entityModel, float f) {
+       super(context, entityModel, f);
+    }
     *///? } else {
 
-    //     public PlayerRendererMixin(EntityRenderDispatcher entityRenderDispatcher,
-    //    net.minecraft.client.model.PlayerModel<AbstractClientPlayer> entityModel, float f) {
-    //    super(entityRenderDispatcher, entityModel, f);
-    //    }
-    //? }
+    /*public PlayerRendererMixin(EntityRenderDispatcher entityRenderDispatcher,
+    net.minecraft.client.model.PlayerModel<AbstractClientPlayer> entityModel, float f) {
+    super(entityRenderDispatcher, entityModel, f);
+    }
+    *///? }
 
     @Inject(method = "<init>*", at = @At("RETURN"))
     public void onCreate(CallbackInfo info) {
         //? if < 1.21.9 {
-        /*
-         this.addLayer(new SwordRenderLayer(this));
+
+        /*this.addLayer(new SwordRenderLayer(this));
         *///? }
     }
 
@@ -84,16 +84,16 @@ public abstract class PlayerRendererMixin
         }
     }
     //? } else if >= 1.21.2 {
-    /*
-     @Inject(method = "extractRenderState(Lnet/minecraft/client/player/AbstractClientPlayer;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("HEAD"))
-     private void includeData(AbstractClientPlayer abstractClientPlayer, net.minecraft.client.renderer.entity.state.AvatarRenderState playerRenderState, float f,
-            CallbackInfo ci) {
-        if (abstractClientPlayer instanceof PlayerData playerData) {
-            RenderStateHolder.RenderStateData data = playerData.getData(RenderStateHolder.INSTANCE,
-                    RenderStateHolder.RenderStateData::new);
-            data.renderState = playerRenderState;
-        }
-     }
+
+    /*@Inject(method = "extractRenderState(Lnet/minecraft/client/player/AbstractClientPlayer;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("HEAD"))
+    private void includeData(AbstractClientPlayer abstractClientPlayer, net.minecraft.client.renderer.entity.state.AvatarRenderState playerRenderState, float f,
+           CallbackInfo ci) {
+       if (abstractClientPlayer instanceof PlayerData playerData) {
+           RenderStateHolder.RenderStateData data = playerData.getData(RenderStateHolder.INSTANCE,
+                   RenderStateHolder.RenderStateData::new);
+           data.renderState = playerRenderState;
+       }
+    }
     *///? }
 
 }

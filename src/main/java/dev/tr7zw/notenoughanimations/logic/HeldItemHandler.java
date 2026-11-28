@@ -32,9 +32,9 @@ public class HeldItemHandler {
             net.minecraft.client.renderer.SubmitNodeCollector vertexConsumers,
             net.minecraft.client.renderer.entity.state.LivingEntityRenderState livingEntityRenderState,
             //? } else {
-            /*
-                     net.minecraft.client.renderer.MultiBufferSource vertexConsumers, 
-                    *///? }
+
+            /*net.minecraft.client.renderer.MultiBufferSource vertexConsumers, 
+            *///? }
             int light, CallbackInfo info) {
         if (entity == null) {
             // Can't really render an item if the entity doesn't exist can ya

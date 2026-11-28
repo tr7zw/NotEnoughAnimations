@@ -10,8 +10,8 @@ import dev.tr7zw.notenoughanimations.versionless.animations.DataHolder;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
@@ -33,8 +33,8 @@ public class FallingAnimation extends BasicAnimation
                 && !entity.getAbilities().flying
                 //? } else {
 
-                // if (!entity.isFallFlying() && !entity.isOnGround() && !entity.onClimbable() && !entity.abilities.flying
-                //? }
+                /*if (!entity.isFallFlying() && !entity.isOnGround() && !entity.onClimbable() && !entity.abilities.flying
+                *///? }
                 && !entity.isSwimming()) {
             FallingData fallData = data.getData(this, () -> new FallingData(entity.getY()));
             if (entity instanceof LocalPlayer) {

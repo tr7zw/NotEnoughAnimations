@@ -14,10 +14,10 @@ import net.minecraft.world.entity.HumanoidArm;
 
 @Mixin(net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer.class)
 //? } else {
-/*
-@Mixin(net.minecraft.client.renderer.ItemInHandRenderer.class)
- */
-//? }
+
+/*@Mixin(net.minecraft.client.renderer.ItemInHandRenderer.class)
+ 
+*///? }
 public class ItemInHandRendererMixin {
 
     @Inject(method = "renderPlayerArm", at = @At("HEAD"))
@@ -27,15 +27,15 @@ public class ItemInHandRendererMixin {
             final float inverseArmHeight, final float attackValue, final HumanoidArm arm,
             final net.minecraft.client.renderer.state.level.PlayerRenderState playerState, CallbackInfo info) {
         //? } else if >= 1.21.9 {
-        /*
-        private void renderPlayerArm(PoseStack poseStack,
+
+        /*private void renderPlayerArm(PoseStack poseStack,
             net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector, int i, float f, float g,
             HumanoidArm humanoidArm, CallbackInfo info) {
-         */
-        //? } else {
-        /*
-         private void renderPlayerArm(PoseStack poseStack, net.minecraft.client.renderer.MultiBufferSource multiBufferSource, int packedLight,
-                float equippedProgress, float swingProgress, net.minecraft.world.entity.HumanoidArm humanoidArm, CallbackInfo info) {
+         
+        *///? } else {
+
+        /*private void renderPlayerArm(PoseStack poseStack, net.minecraft.client.renderer.MultiBufferSource multiBufferSource, int packedLight,
+               float equippedProgress, float swingProgress, net.minecraft.world.entity.HumanoidArm humanoidArm, CallbackInfo info) {
         *///? }
         NEAnimationsLoader.INSTANCE.playerTransformer.renderingFirstPersonArm(true);
     }
@@ -47,15 +47,15 @@ public class ItemInHandRendererMixin {
             final float inverseArmHeight, final float attackValue, final HumanoidArm arm,
             final net.minecraft.client.renderer.state.level.PlayerRenderState playerState, CallbackInfo info) {
         //? } else if >= 1.21.9 {
-        /*
-        private void renderPlayerArmEnd(PoseStack poseStack,
+
+        /*private void renderPlayerArmEnd(PoseStack poseStack,
             net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector, int i, float f, float g,
             HumanoidArm humanoidArm, CallbackInfo info) {
-         */
-        //? } else {
-        /*
-         private void renderPlayerArmEnd(PoseStack poseStack, net.minecraft.client.renderer.MultiBufferSource multiBufferSource, int packedLight,
-                float equippedProgress, float swingProgress, net.minecraft.world.entity.HumanoidArm humanoidArm, CallbackInfo info) {
+         
+        *///? } else {
+
+        /*private void renderPlayerArmEnd(PoseStack poseStack, net.minecraft.client.renderer.MultiBufferSource multiBufferSource, int packedLight,
+               float equippedProgress, float swingProgress, net.minecraft.world.entity.HumanoidArm humanoidArm, CallbackInfo info) {
         *///? }
         NEAnimationsLoader.INSTANCE.playerTransformer.renderingFirstPersonArm(false);
     }

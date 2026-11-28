@@ -62,8 +62,8 @@ public class LanternAnimation implements DataHolder<LanternAnimation.HeldItemSta
 
         armedModel.translateToHand(livingEntityRenderState, arm, matrices);
         //? } else {
-        /*
-         armedModel.translateToHand(arm, matrices);
+
+        /*armedModel.translateToHand(arm, matrices);
         *///? }
 
         HeldItemState state = playerData.getData(this, () -> new HeldItemState(entity));
@@ -87,10 +87,10 @@ public class LanternAnimation implements DataHolder<LanternAnimation.HeldItemSta
 
         matrices.rotate(MathUtil.XP.rotationDegrees(-90));
         //? } else {
-        /*
-        matrices.mulPose(MathUtil.XP.rotationDegrees(-90));
-         */
-        //? }
+
+        /*matrices.mulPose(MathUtil.XP.rotationDegrees(-90));
+         
+        *///? }
 
         // calculate the actual swing rotations
         float yawRad = entity.getYRot() * Mth.DEG_TO_RAD;
@@ -106,8 +106,8 @@ public class LanternAnimation implements DataHolder<LanternAnimation.HeldItemSta
         double forwardVel = lerpedVelocity.dot(forward);
         double rightVel = lerpedVelocity.dot(right);
 
-        float swingAngleX = Mth.clamp((float) forwardVel * 90f, -90f, 90f);
-        float swingAngleZ = Mth.clamp((float) -rightVel * 90f, -90f, 90f);
+        float swingAngleX = Math.clamp((float) forwardVel * 90f, -90f, 90f);
+        float swingAngleZ = Math.clamp((float) -rightVel * 90f, -90f, 90f);
         swingAngleX -= entity.getXRot() * 0.25f;
 
         //? if >= 26.3 {
@@ -115,11 +115,11 @@ public class LanternAnimation implements DataHolder<LanternAnimation.HeldItemSta
         matrices.rotate(MathUtil.XP.rotationDegrees(swingAngleX));
         matrices.rotate(MathUtil.ZP.rotationDegrees(swingAngleZ));
         //? } else {
-        /*
-        matrices.mulPose(MathUtil.XP.rotationDegrees(swingAngleX));
+
+        /*matrices.mulPose(MathUtil.XP.rotationDegrees(swingAngleX));
         matrices.mulPose(MathUtil.ZP.rotationDegrees(swingAngleZ));
-         */
-        //? }
+         
+        *///? }
 
         // Return pivot
         matrices.translate(-chainOffset, -chainYOffset, -chainOffset);
@@ -133,8 +133,8 @@ public class LanternAnimation implements DataHolder<LanternAnimation.HeldItemSta
                         net.minecraft.client.renderer.block.model.BlockDisplayContext.create());
         blockState.submit(matrices, vertexConsumers, 15728880, OverlayTexture.NO_OVERLAY, 0);
         //? } else {
-        /*
-        vertexConsumers.submitBlock(matrices, Block.byItem(itemStack.getItem()).defaultBlockState(),
+
+        /*vertexConsumers.submitBlock(matrices, Block.byItem(itemStack.getItem()).defaultBlockState(),
                 LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
         *///? }
         matrices.popPose();
@@ -179,13 +179,13 @@ public class LanternAnimation implements DataHolder<LanternAnimation.HeldItemSta
     }
 
     //? } else {
-    /*
-    @Override
+
+    /*@Override
     public boolean applyAnimation(HeldAnimationData data) {
         return false;
     }
-     */
-    //? }
+     
+    *///? }
 
     public static class HeldItemState {
         public int lanternLastTick = 0;

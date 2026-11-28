@@ -30,8 +30,8 @@ public class MapAnimation implements HeldAnimation {
 
                     armedModel.translateToHand(data.getLivingEntityRenderState(), data.getArm(), matrices);
                     //? } else {
-                    /*
-                     armedModel.translateToHand(data.getArm(), matrices);
+
+                    /*armedModel.translateToHand(data.getArm(), matrices);
                     *///? }
                        //? if >= 26.3 {
 
@@ -39,12 +39,12 @@ public class MapAnimation implements HeldAnimation {
                     matrices.rotate(MathUtil.YP.rotationDegrees(205.0f));
                     matrices.rotate(MathUtil.ZP.rotationDegrees(10.0f));
                     //? } else {
-                    /*
-                    matrices.mulPose(MathUtil.XP.rotationDegrees(-90.0f));
+
+                    /*matrices.mulPose(MathUtil.XP.rotationDegrees(-90.0f));
                     matrices.mulPose(MathUtil.YP.rotationDegrees(205.0f));
                     matrices.mulPose(MathUtil.ZP.rotationDegrees(10.0f));
-                     */
-                    //? }
+                     
+                    *///? }
                     boolean bl = data.getArm() == HumanoidArm.LEFT;
                     matrices.translate((bl ? -1 : 1) / 16.0f,
                             0.09 + (data.getEntity().getOffhandItem().isEmpty() ? 0.15 : 0), -0.625);
@@ -62,19 +62,19 @@ public class MapAnimation implements HeldAnimation {
 
                     armedModel.translateToHand(data.getLivingEntityRenderState(), data.getArm(), matrices);
                     //? } else {
-                    /*
-                     armedModel.translateToHand(data.getArm(), matrices);
+
+                    /*armedModel.translateToHand(data.getArm(), matrices);
                     *///? }
                        //? if >= 26.3 {
 
                     matrices.rotate(MathUtil.XP.rotationDegrees(-90.0f));
                     matrices.rotate(MathUtil.YP.rotationDegrees(200.0f));
                     //? } else {
-                    /*
-                    matrices.mulPose(MathUtil.XP.rotationDegrees(-90.0f));
+
+                    /*matrices.mulPose(MathUtil.XP.rotationDegrees(-90.0f));
                     matrices.mulPose(MathUtil.YP.rotationDegrees(200.0f));
-                     */
-                    //? }
+                     
+                    *///? }
                     boolean bl = data.getArm() == HumanoidArm.LEFT;
                     matrices.translate((bl ? -1 : 1) / 16.0f, 0.125, -0.625);
                     MapRenderer.renderFirstPersonMap(matrices, data.getVertexConsumers(), data.getLight(),

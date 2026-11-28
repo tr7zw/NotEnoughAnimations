@@ -180,9 +180,9 @@ public class ConfigScreenProvider {
             options.add(getOnOffOption("text.nea.enable.fallingAnimation", () -> NEABaseMod.config.fallingAnimation,
                     b -> NEABaseMod.config.fallingAnimation = b));
             //? if < 1.21.9 {
-            /*
-             options.add(getOnOffOption("text.nea.enable.showlastusedsword", () -> NEABaseMod.config.showLastUsedSword,
-                    b -> NEABaseMod.config.showLastUsedSword = b));
+
+            /*options.add(getOnOffOption("text.nea.enable.showlastusedsword", () -> NEABaseMod.config.showLastUsedSword,
+                   b -> NEABaseMod.config.showLastUsedSword = b));
             *///? }
 
             var optionList = createOptionList(options);
@@ -258,8 +258,8 @@ public class ConfigScreenProvider {
 
             return key.identifier().toString();
             //? } else {
-            /*
-                return key.location().toString();
+
+            /*return key.location().toString();
             *///? }
         }
 

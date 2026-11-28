@@ -10,8 +10,8 @@ import dev.tr7zw.notenoughanimations.versionless.animations.BodyPart;
 import net.minecraft.world.entity.vehicle.boat.*;
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 import net.minecraft.world.entity.vehicle.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -31,8 +31,8 @@ public class BoatAnimation extends BasicAnimation {
 
         return entity.isPassenger() && entity.getVehicle() instanceof AbstractBoat;
         //? } else {
-        /*
-         return entity.isPassenger() && entity.getVehicle() instanceof net.minecraft.world.entity.vehicle.Boat;
+
+        /*return entity.isPassenger() && entity.getVehicle() instanceof net.minecraft.world.entity.vehicle.Boat;
         *///? }
     }
 
@@ -65,8 +65,8 @@ public class BoatAnimation extends BasicAnimation {
 
         AbstractBoat boat = (AbstractBoat) entity.getVehicle();
         //? } else {
-        /*
-         net.minecraft.world.entity.vehicle.Boat boat = (net.minecraft.world.entity.vehicle.Boat) entity.getVehicle();
+
+        /*net.minecraft.world.entity.vehicle.Boat boat = (net.minecraft.world.entity.vehicle.Boat) entity.getVehicle();
         *///? }
         int id = boat.getPassengers().indexOf(entity);
         if (id == 0) {

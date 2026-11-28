@@ -15,8 +15,8 @@ import net.minecraft.client.model.geom.ModelPart;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
@@ -52,14 +52,14 @@ public class CustomBowAnimation extends VanillaProjectileWeaponAnimation {
         int invert = bowInLeftHand ? -1 : 1;
 
         if (part == mainPart) {
-            mainArm.yRot = invert * Mth.clamp(-0.1F + AnimationUtil.wrapDegrees(-model.head.xRot), -1.25f, 0.5f);
-            mainArm.xRot = Mth.clamp(-1.5707964F + (invert * AnimationUtil.wrapDegrees(model.head.yRot)), -2f, 0);
+            mainArm.yRot = invert * Math.clamp(-0.1F + AnimationUtil.wrapDegrees(-model.head.xRot), -1.25f, 0.5f);
+            mainArm.xRot = Math.clamp(-1.5707964F + (invert * AnimationUtil.wrapDegrees(model.head.yRot)), -2f, 0);
             mainArm.zRot += invert * 1.5F;
         }
 
         if (part == offPart) {
-            offArm.yRot = invert * Mth.clamp(0.1F + AnimationUtil.wrapDegrees(-model.head.xRot), -1.05f, 0.7f);
-            offArm.xRot = Mth.clamp(-1.5707964F + (invert * AnimationUtil.wrapDegrees(model.head.yRot)) + 0.8f, -1.05f,
+            offArm.yRot = invert * Math.clamp(0.1F + AnimationUtil.wrapDegrees(-model.head.xRot), -1.05f, 0.7f);
+            offArm.xRot = Math.clamp(-1.5707964F + (invert * AnimationUtil.wrapDegrees(model.head.yRot)) + 0.8f, -1.05f,
                     -0.65f);
             offArm.zRot += invert * 1.5F;
         }

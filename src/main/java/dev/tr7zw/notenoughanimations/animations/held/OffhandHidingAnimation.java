@@ -44,10 +44,10 @@ public class OffhandHidingAnimation implements HeldAnimation {
                         - player.getUseItemRemainingTicks())
                         / (float) CrossbowItem.getChargeDuration(player.getMainHandItem(), player) >= 1.0f);
                 //? } else {
-                /*
-                 mainHandCharged = ((float) (player.getMainHandItem().getUseDuration()
-                        - player.getUseItemRemainingTicks())
-                        / (float) CrossbowItem.getChargeDuration(player.getMainHandItem()) >= 1.0f);
+
+                /*mainHandCharged = ((float) (player.getMainHandItem().getUseDuration()
+                       - player.getUseItemRemainingTicks())
+                       / (float) CrossbowItem.getChargeDuration(player.getMainHandItem()) >= 1.0f);
                 *///? }
             }
             if (!offHandCharged && isUsingItem) {
@@ -57,10 +57,10 @@ public class OffhandHidingAnimation implements HeldAnimation {
                         - player.getUseItemRemainingTicks())
                         / (float) CrossbowItem.getChargeDuration(player.getOffhandItem(), player) >= 1.0f);
                 //? } else {
-                /*
-                 offHandCharged = ((float) (player.getOffhandItem().getUseDuration()
-                        - player.getUseItemRemainingTicks())
-                        / (float) CrossbowItem.getChargeDuration(player.getOffhandItem()) >= 1.0f);
+
+                /*offHandCharged = ((float) (player.getOffhandItem().getUseDuration()
+                       - player.getUseItemRemainingTicks())
+                       / (float) CrossbowItem.getChargeDuration(player.getOffhandItem()) >= 1.0f);
                 *///? }
             }
 

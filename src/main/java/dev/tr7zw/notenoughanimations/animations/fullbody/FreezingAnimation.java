@@ -12,8 +12,8 @@ import dev.tr7zw.transition.mc.*;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.HumanoidArm;
@@ -34,8 +34,8 @@ public class FreezingAnimation extends BasicAnimation {
                 && GeneralUtil.getWorld().getBlockStatesIfLoaded(entity.getBoundingBox().deflate(1.0E-6D))
                         //? } else {
 
-                        // return entity.canFreeze() && entity.level.getBlockStatesIfLoaded(entity.getBoundingBox().deflate(1.0E-6D))
-                        //? }
+                        /*return entity.canFreeze() && entity.level.getBlockStatesIfLoaded(entity.getBoundingBox().deflate(1.0E-6D))
+                        *///? }
                         .anyMatch(blockState -> (blockState.is(Blocks.POWDER_SNOW)
                                 || blockState.is(Blocks.POWDER_SNOW_CAULDRON)));
     }

@@ -26,8 +26,8 @@ public class LivingRenderStateMixin implements ExtendedLivingRenderState {
     }
 }
 //? } else {
-/*
- import net.minecraft.client.Minecraft;
- @Mixin(Minecraft.class)
- public class LivingRenderStateMixin {}
+
+/*import net.minecraft.client.Minecraft;
+@Mixin(Minecraft.class)
+public class LivingRenderStateMixin {}
 *///? }

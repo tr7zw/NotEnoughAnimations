@@ -12,8 +12,8 @@ import net.minecraft.client.model.HumanoidModel.ArmPose;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -53,11 +53,11 @@ public class ClampCrossbowAnimations extends VanillaProjectileWeaponAnimation {
         }
 
         if (part == mainPart) {
-            mainArm.xRot = Mth.clamp(AnimationUtil.wrapDegrees(mainArm.xRot), -1.75f, 0f);
+            mainArm.xRot = Math.clamp(AnimationUtil.wrapDegrees(mainArm.xRot), -1.75f, 0f);
         }
 
         if (part == offPart) {
-            offArm.xRot = Mth.clamp(AnimationUtil.wrapDegrees(offArm.xRot), -1.75f, 0f);
+            offArm.xRot = Math.clamp(AnimationUtil.wrapDegrees(offArm.xRot), -1.75f, 0f);
         }
     }
 

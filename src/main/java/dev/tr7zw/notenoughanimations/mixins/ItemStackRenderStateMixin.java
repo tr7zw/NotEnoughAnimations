@@ -19,7 +19,7 @@ public class ItemStackRenderStateMixin implements ExtendedItemStackRenderState {
 
 }
 //? } else {
-/*
- @Mixin(ItemStack.class)
- public class ItemStackRenderStateMixin {}
+
+/*@Mixin(ItemStack.class)
+public class ItemStackRenderStateMixin {}
 *///? }

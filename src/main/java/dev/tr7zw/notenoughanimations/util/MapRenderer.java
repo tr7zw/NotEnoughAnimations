@@ -11,8 +11,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.*;
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.renderer.*;
+
+/*import net.minecraft.client.renderer.*;
 import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.world.item.ItemStack;
@@ -23,8 +23,8 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 import org.joml.Matrix4f;
 //? } else {
-/*
- import com.mojang.math.Matrix4f;
+
+/*import com.mojang.math.Matrix4f;
 *///? }
 
 public class MapRenderer {
@@ -36,11 +36,11 @@ public class MapRenderer {
     private static final RenderType MAP_BACKGROUND_CHECKERBOARD = RenderTypes
             .text(GeneralUtil.getResourceLocation("textures/map/map_background_checkerboard.png"));
     //? } else {
-    /*
-            private static final RenderType MAP_BACKGROUND = RenderType
-                    .text(GeneralUtil.getResourceLocation("textures/map/map_background.png"));
-            private static final RenderType MAP_BACKGROUND_CHECKERBOARD = RenderType
-                    .text(GeneralUtil.getResourceLocation("textures/map/map_background_checkerboard.png"));
+
+    /*private static final RenderType MAP_BACKGROUND = RenderType
+            .text(GeneralUtil.getResourceLocation("textures/map/map_background.png"));
+    private static final RenderType MAP_BACKGROUND_CHECKERBOARD = RenderType
+            .text(GeneralUtil.getResourceLocation("textures/map/map_background_checkerboard.png"));
     
     *///? }
 
@@ -50,9 +50,9 @@ public class MapRenderer {
             net.minecraft.client.renderer.SubmitNodeCollector vertexConsumers, int light, ItemStack stack,
             boolean small, boolean leftHanded) {
         //? } else {
-        /*
-         public static void renderFirstPersonMap(PoseStack matrices, net.minecraft.client.renderer.MultiBufferSource vertexConsumers, int light,
-                ItemStack stack, boolean small, boolean leftHanded) {
+
+        /*public static void renderFirstPersonMap(PoseStack matrices, net.minecraft.client.renderer.MultiBufferSource vertexConsumers, int light,
+               ItemStack stack, boolean small, boolean leftHanded) {
         *///? }
         Minecraft client = Minecraft.getInstance();
 
@@ -61,11 +61,11 @@ public class MapRenderer {
             matrices.rotate(MathUtil.YP.rotationDegrees(160.0f));
             matrices.rotate(MathUtil.ZP.rotationDegrees(180.0f));
             //? } else {
-            /*
-            matrices.mulPose(MathUtil.YP.rotationDegrees(160.0f));
+
+            /*matrices.mulPose(MathUtil.YP.rotationDegrees(160.0f));
             matrices.mulPose(MathUtil.ZP.rotationDegrees(180.0f));
-             */
-            //? }
+             
+            *///? }
             matrices.scale(0.38f, 0.38f, 0.38f);
 
             matrices.translate(-0.1, -1.2, 0.0);
@@ -76,11 +76,11 @@ public class MapRenderer {
                 matrices.rotate(MathUtil.YP.rotationDegrees(154.5f));
                 matrices.rotate(MathUtil.ZP.rotationDegrees(166.5f));
                 //? } else {
-                /*
-                matrices.mulPose(MathUtil.YP.rotationDegrees(154.5f));
+
+                /*matrices.mulPose(MathUtil.YP.rotationDegrees(154.5f));
                 matrices.mulPose(MathUtil.ZP.rotationDegrees(166.5f));
-                 */
-                //? }
+                 
+                *///? }
                 matrices.scale(0.38f, 0.38f, 0.38f);
                 // positive x = move right
                 matrices.translate(+0.585, -1.225, +0.15);
@@ -89,11 +89,11 @@ public class MapRenderer {
                 matrices.rotate(MathUtil.YP.rotationDegrees(155.0f));
                 matrices.rotate(MathUtil.ZP.rotationDegrees(213.5f));
                 //? } else {
-                /*
-                matrices.mulPose(MathUtil.YP.rotationDegrees(155.0f));
+
+                /*matrices.mulPose(MathUtil.YP.rotationDegrees(155.0f));
                 matrices.mulPose(MathUtil.ZP.rotationDegrees(213.5f));
-                 */
-                //? }
+                 
+                *///? }
                 matrices.scale(0.38f, 0.38f, 0.38f);
                 // negative x = move left
                 matrices.translate(-0.955, -1.8, 0.0);
@@ -102,8 +102,8 @@ public class MapRenderer {
             matrices.scale(0.0138125f, 0.0138125f, 0.0138125f);
         }
         //? if <= 1.20.4 {
-        /*
-          Integer mapid = MapItem.getMapId(stack);
+
+        /*Integer mapid = MapItem.getMapId(stack);
         *///? } else {
 
         net.minecraft.world.level.saveddata.maps.MapId mapid = stack
@@ -126,20 +126,20 @@ public class MapRenderer {
             vertexConsumer.addVertex(pose, -7.0f, 135.0f, 0.0f).setColor(-1).setUv(0, 1).setLight(light);
         });
         //? } else {
-        /*
-         com.mojang.blaze3d.vertex.VertexConsumer vertexConsumer = vertexConsumers
-                 .getBuffer(mapState == null ? MAP_BACKGROUND : MAP_BACKGROUND_CHECKERBOARD);
-         Matrix4f matrix4f = matrices.last().pose();
-         addVertex(vertexConsumer, matrix4f, -7.0f, 135.0f, 0.0f, 0, 1, light);
-         addVertex(vertexConsumer, matrix4f, 135.0f, 135.0f, 0.0f, 1, 1, light);
-         addVertex(vertexConsumer, matrix4f, 135.0f, -7.0f, 0.0f, 1, 0, light);
-         addVertex(vertexConsumer, matrix4f, -7.0f, -7.0f, 0.0f, 0, 0, light);
-         // mirrored back site
-         vertexConsumer = vertexConsumers.getBuffer(MAP_BACKGROUND);
-         addVertex(vertexConsumer, matrix4f, -7.0f, -7.0f, 0.0f, 0, 0, light);
-         addVertex(vertexConsumer, matrix4f, 135.0f, -7.0f, 0.0f, 1, 0, light);
-         addVertex(vertexConsumer, matrix4f, 135.0f, 135.0f, 0.0f, 1, 1, light);
-         addVertex(vertexConsumer, matrix4f, -7.0f, 135.0f, 0.0f, 0, 1, light);
+
+        /*com.mojang.blaze3d.vertex.VertexConsumer vertexConsumer = vertexConsumers
+                .getBuffer(mapState == null ? MAP_BACKGROUND : MAP_BACKGROUND_CHECKERBOARD);
+        Matrix4f matrix4f = matrices.last().pose();
+        addVertex(vertexConsumer, matrix4f, -7.0f, 135.0f, 0.0f, 0, 1, light);
+        addVertex(vertexConsumer, matrix4f, 135.0f, 135.0f, 0.0f, 1, 1, light);
+        addVertex(vertexConsumer, matrix4f, 135.0f, -7.0f, 0.0f, 1, 0, light);
+        addVertex(vertexConsumer, matrix4f, -7.0f, -7.0f, 0.0f, 0, 0, light);
+        // mirrored back site
+        vertexConsumer = vertexConsumers.getBuffer(MAP_BACKGROUND);
+        addVertex(vertexConsumer, matrix4f, -7.0f, -7.0f, 0.0f, 0, 0, light);
+        addVertex(vertexConsumer, matrix4f, 135.0f, -7.0f, 0.0f, 1, 0, light);
+        addVertex(vertexConsumer, matrix4f, 135.0f, 135.0f, 0.0f, 1, 1, light);
+        addVertex(vertexConsumer, matrix4f, -7.0f, 135.0f, 0.0f, 0, 1, light);
         *///? }
 
         if (mapState != null) {
@@ -149,12 +149,12 @@ public class MapRenderer {
             client.getMapRenderer().extractRenderState(mapid, mapState, mapRenderState);
             client.getMapRenderer().render(mapRenderState, matrices, vertexConsumers, false, light);
             //? } else if >= 1.17.0 {
-            /*
-             client.gameRenderer.getMapRenderer().render(matrices, vertexConsumers, mapid, mapState, false, light);
+
+            /*client.gameRenderer.getMapRenderer().render(matrices, vertexConsumers, mapid, mapState, false, light);
             *///? } else {
 
-            // client.gameRenderer.getMapRenderer().render(matrices, vertexConsumers, mapState, false, light);
-            //? }
+            /*client.gameRenderer.getMapRenderer().render(matrices, vertexConsumers, mapState, false, light);
+            *///? }
         }
     }
 
@@ -164,9 +164,9 @@ public class MapRenderer {
 
         cons.addVertex(matrix4f, x, y, z).setColor(-1).setUv(u, v).setLight(lightmapUV);
         //? } else {
-        /*
-         cons.vertex(matrix4f, x, y, z).color(255, 255, 255, 255).uv(u, v).uv2(lightmapUV)
-         .endVertex();
+
+        /*cons.vertex(matrix4f, x, y, z).color(255, 255, 255, 255).uv(u, v).uv2(lightmapUV)
+        .endVertex();
         *///? }
     }
 

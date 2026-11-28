@@ -15,8 +15,8 @@ import dev.tr7zw.transition.mc.*;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.Direction;
@@ -46,8 +46,8 @@ public class LadderAnimation extends BasicAnimation implements PoseOverwrite {
                         GeneralUtil.getWorld().getBlockState(entity.getLastClimbablePos().get()).getBlock().getClass()))
                     //? } else {
 
-                    // entity.level.getBlockState(entity.getLastClimbablePos().get()).getBlock().getClass()))
-                    //? }
+                    /*entity.level.getBlockState(entity.getLastClimbablePos().get()).getBlock().getClass()))
+                    *///? }
 
                     return true;
             }
@@ -97,8 +97,8 @@ public class LadderAnimation extends BasicAnimation implements PoseOverwrite {
 
                 BlockState blockState = entity.getInBlockState();
                 //? } else {
-                /*
-                 BlockState blockState = entity.getFeetBlockState();
+
+                /*BlockState blockState = entity.getFeetBlockState();
                 *///? }
                 if (blockState.hasProperty(HorizontalDirectionalBlock.FACING)) {
                     Direction dir = blockState.getValue(HorizontalDirectionalBlock.FACING);
@@ -156,8 +156,8 @@ public class LadderAnimation extends BasicAnimation implements PoseOverwrite {
                     RenderStateHolder.RenderStateData::new);
             stateData.renderState.isCrouching = false;
             //? } else {
-            /*
-             playerModel.crouching = false;
+
+            /*playerModel.crouching = false;
             *///? }
         }
     }

@@ -33,8 +33,8 @@ public class LivingEntityRendererMixin {
                     .setItemStack(livingEntity.getItemHeldByArm(HumanoidArm.RIGHT));
         }
         //? } else if >= 1.21.4 {
-        /*
-        if (livingEntityRenderState instanceof ArmedEntityRenderState armed) {
+
+        /*if (livingEntityRenderState instanceof ArmedEntityRenderState armed) {
             ((ExtendedItemStackRenderState) armed.leftHandItem)
                     .setItemStack(livingEntity.getItemHeldByArm(HumanoidArm.LEFT));
             ((ExtendedItemStackRenderState) armed.rightHandItem)

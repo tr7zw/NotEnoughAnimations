@@ -21,17 +21,17 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 //? if < 1.21.9 {
-/*
- import net.minecraft.client.renderer.MultiBufferSource;
- import net.minecraft.client.model.PlayerModel;
- import net.minecraft.client.Minecraft;
- //? if >= 1.19.4 {
 
-  import net.minecraft.world.item.ItemDisplayContext;
- //? } else {
-/^
-  import net.minecraft.client.renderer.block.model.ItemTransforms;
- ^///? }
+/*import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.Minecraft;
+//? if >= 1.19.4 {
+
+ import net.minecraft.world.item.ItemDisplayContext;
+//? } else {
+
+ /^import net.minecraft.client.renderer.block.model.ItemTransforms;
+^///? }
 *///? }
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -41,8 +41,8 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
 public class SwordRenderLayer extends RenderLayer<HumanoidRenderState, HumanoidModel<HumanoidRenderState>> {
     //? } else {
-    /*
-     public class SwordRenderLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+
+    /*public class SwordRenderLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     *///? }
 
     //? if >= 1.21.2 {
@@ -51,11 +51,11 @@ public class SwordRenderLayer extends RenderLayer<HumanoidRenderState, HumanoidM
         super(renderer);
     }
     //? } else {
-    /*
-     public SwordRenderLayer(
-            RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> renderLayerParent) {
-        super(renderLayerParent);
-     }
+
+    /*public SwordRenderLayer(
+           RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> renderLayerParent) {
+       super(renderLayerParent);
+    }
     *///? }
 
     private boolean lazyInit = true;
@@ -83,24 +83,24 @@ public class SwordRenderLayer extends RenderLayer<HumanoidRenderState, HumanoidM
         AbstractClientPlayer player = (AbstractClientPlayer) ((ExtendedLivingRenderState) entityRenderState)
                 .getEntity();
         //? } else if >= 1.21.2 {
-        /*
-         public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int light,
-                HumanoidRenderState entityRenderState, float f, float g) {
-            if (!(((ExtendedLivingRenderState) entityRenderState).getEntity() instanceof AbstractClientPlayer)) {
-                return;
-            }
-            AbstractClientPlayer player = (AbstractClientPlayer) ((ExtendedLivingRenderState) entityRenderState)
-                    .getEntity();
+
+        /*public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int light,
+               HumanoidRenderState entityRenderState, float f, float g) {
+           if (!(((ExtendedLivingRenderState) entityRenderState).getEntity() instanceof AbstractClientPlayer)) {
+               return;
+           }
+           AbstractClientPlayer player = (AbstractClientPlayer) ((ExtendedLivingRenderState) entityRenderState)
+                   .getEntity();
         *///? } else if >= 1.19.4 {
-        /*
-         public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int light, AbstractClientPlayer player,
-                float paramFloat1, float paramFloat2, float paramFloat3, float paramFloat4, float paramFloat5,
-                float paramFloat6) {
+
+        /*public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int light, AbstractClientPlayer player,
+               float paramFloat1, float paramFloat2, float paramFloat3, float paramFloat4, float paramFloat5,
+               float paramFloat6) {
         *///? } else {
-        /*
-             public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int light,
-             AbstractClientPlayer player, float paramFloat1, float paramFloat2, float paramFloat3, float paramFloat4,
-            float paramFloat5, float paramFloat6) {
+
+        /*public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int light,
+        AbstractClientPlayer player, float paramFloat1, float paramFloat2, float paramFloat3, float paramFloat4,
+        float paramFloat5, float paramFloat6) {
         *///? }
         if (disabled || player == null) {
             return;
@@ -142,32 +142,32 @@ public class SwordRenderLayer extends RenderLayer<HumanoidRenderState, HumanoidM
         }
         poseStack.translate(offsetX, 0.85D, 0.25D);
         //? if < 26.3 {
-        /*
-        poseStack.mulPose(MathUtil.XP.rotationDegrees(swordRotation));
+
+        /*poseStack.mulPose(MathUtil.XP.rotationDegrees(swordRotation));
         poseStack.mulPose(MathUtil.YP.rotationDegrees(180.0F));
-         */
-        //? }
+         
+        *///? }
 
         //? if >= 1.21.9 {
 
         //? } else if >= 1.21.5 {
-        /*
-         Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(player, itemStack,
-                lefthanded ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
-                poseStack, multiBufferSource, light);
+
+        /*Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(player, itemStack,
+               lefthanded ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
+               poseStack, multiBufferSource, light);
         *///? } else if >= 1.19.4 {
-        /*
-         Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(player, itemStack,
-                 lefthanded ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
-                lefthanded, poseStack, multiBufferSource, light);
+
+        /*Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(player, itemStack,
+                lefthanded ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
+               lefthanded, poseStack, multiBufferSource, light);
         *///? } else if >= 1.19.0 {
 
-        //     Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(player, itemStack, lefthanded ? ItemTransforms.TransformType.THIRD_PERSON_RIGHT_HAND : ItemTransforms.TransformType.THIRD_PERSON_LEFT_HAND, lefthanded,
-        //     poseStack, multiBufferSource, light);
-        //? } else {
-        /*
-         Minecraft.getInstance().getItemInHandRenderer().renderItem(player, itemStack, lefthanded ? ItemTransforms.TransformType.THIRD_PERSON_RIGHT_HAND : ItemTransforms.TransformType.THIRD_PERSON_LEFT_HAND, lefthanded,
-          poseStack, multiBufferSource, light);
+        /*Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(player, itemStack, lefthanded ? ItemTransforms.TransformType.THIRD_PERSON_RIGHT_HAND : ItemTransforms.TransformType.THIRD_PERSON_LEFT_HAND, lefthanded,
+        poseStack, multiBufferSource, light);
+        *///? } else {
+
+        /*Minecraft.getInstance().getItemInHandRenderer().renderItem(player, itemStack, lefthanded ? ItemTransforms.TransformType.THIRD_PERSON_RIGHT_HAND : ItemTransforms.TransformType.THIRD_PERSON_LEFT_HAND, lefthanded,
+         poseStack, multiBufferSource, light);
         *///? }
         poseStack.popPose();
     }

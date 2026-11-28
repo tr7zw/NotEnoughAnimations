@@ -15,8 +15,8 @@ import net.minecraft.client.Minecraft;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
@@ -107,8 +107,8 @@ public class LookAtItemAnimation extends BasicAnimation {
             break;
         case CAMERA:
             float invert = part == BodyPart.LEFT_ARM ? -1 : 1;
-            AnimationUtil.applyArmTransforms(model, arm, Mth.clamp(-1.5707964F + model.head.xRot, -2.5f, 0),
-                    Mth.clamp(NEABaseMod.config.holdUpCameraOffset + (model.head.yRot) * invert, -0.2f,
+            AnimationUtil.applyArmTransforms(model, arm, Math.clamp(-1.5707964F + model.head.xRot, -2.5f, 0),
+                    Math.clamp(NEABaseMod.config.holdUpCameraOffset + (model.head.yRot) * invert, -0.2f,
                             Math.max(0.2f, NEABaseMod.config.holdUpCameraOffset)),
                     0.1f);
             break;

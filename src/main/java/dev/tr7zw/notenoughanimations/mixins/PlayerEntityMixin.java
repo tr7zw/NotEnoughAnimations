@@ -24,8 +24,8 @@ import net.minecraft.world.entity.Pose;
 //? if >= 1.21.9 {
 import net.minecraft.world.entity.Avatar;
 //? } else if >= 1.20.4 {
-/*
-import net.minecraft.world.entity.LivingEntity;
+
+/*import net.minecraft.world.entity.LivingEntity;
 *///? }
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -72,8 +72,8 @@ public class PlayerEntityMixin implements PlayerData {
         return NEABaseMod.config.maxNormalAngle;
     }
     //? } else if >= 1.20.4 {
-    /*
-    @Redirect(method = "getMaxHeadRotationRelativeToBody", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getMaxHeadRotationRelativeToBody()F"))
+
+    /*@Redirect(method = "getMaxHeadRotationRelativeToBody", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getMaxHeadRotationRelativeToBody()F"))
     protected float normalMaxHeadRotationRelativeToBody(LivingEntity livingEntity) {
      return NEABaseMod.config.maxNormalAngle;
     }
@@ -103,8 +103,8 @@ public class PlayerEntityMixin implements PlayerData {
 
     private void updateRenderLayerItems() {
         //? if < 1.21.9 {
-        /*
-         dev.tr7zw.notenoughanimations.renderlayer.SwordRenderLayer.update((Player) (Object) this);
+
+        /*dev.tr7zw.notenoughanimations.renderlayer.SwordRenderLayer.update((Player) (Object) this);
         *///? }
     }
 

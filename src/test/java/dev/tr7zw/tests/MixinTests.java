@@ -10,8 +10,8 @@ import net.minecraft.SharedConstants;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -31,10 +31,10 @@ public class MixinTests {
         Objenesis objenesis = new ObjenesisStd();
         objenesis.newInstance(ItemInHandLayer.class);
         //? if < 26.3 {
-        /*
-        objenesis.newInstance(net.minecraft.client.renderer.ItemInHandRenderer.class);
-         */
-        //? }
+
+        /*objenesis.newInstance(net.minecraft.client.renderer.ItemInHandRenderer.class);
+         
+        *///? }
         objenesis.newInstance(LevelRenderer.class);
         objenesis.newInstance(RemotePlayer.class);
         objenesis.newInstance(PlayerModel.class);
@@ -42,8 +42,8 @@ public class MixinTests {
 
         objenesis.newInstance(net.minecraft.client.renderer.entity.player.AvatarRenderer.class);
         //? } else {
-        /*
-         objenesis.newInstance(net.minecraft.client.renderer.entity.player.PlayerRenderer.class);
+
+        /*objenesis.newInstance(net.minecraft.client.renderer.entity.player.PlayerRenderer.class);
         *///? }
         objenesis.newInstance(LevelRenderer.class);
     }

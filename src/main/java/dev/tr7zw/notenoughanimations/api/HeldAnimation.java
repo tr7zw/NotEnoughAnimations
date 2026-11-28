@@ -26,8 +26,8 @@ public interface HeldAnimation {
         net.minecraft.client.renderer.SubmitNodeCollector vertexConsumers;
         net.minecraft.client.renderer.entity.state.LivingEntityRenderState livingEntityRenderState;
         //? } else {
-        /*
-         net.minecraft.client.renderer.MultiBufferSource vertexConsumers;
+
+        /*net.minecraft.client.renderer.MultiBufferSource vertexConsumers;
         *///? }
         int light;
     }

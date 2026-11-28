@@ -10,8 +10,8 @@ import dev.tr7zw.notenoughanimations.versionless.animations.BodyPart;
 
 import net.minecraft.client.model.player.*;
 //? } else {
-/*
-import net.minecraft.client.model.*;
+
+/*import net.minecraft.client.model.*;
 *///? }
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
@@ -82,8 +82,8 @@ public class ElytraAnimation extends BasicAnimation implements PoseOverwrite {
                     RenderStateHolder.RenderStateData::new);
             stateData.renderState.isCrouching = false;
             //? } else {
-            /*
-             playerModel.crouching = false;
+
+            /*playerModel.crouching = false;
             *///? }
         }
     }
