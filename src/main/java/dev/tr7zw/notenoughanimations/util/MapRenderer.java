@@ -143,11 +143,16 @@ public class MapRenderer {
         *///? }
 
         if (mapState != null) {
-            //? if >= 1.21.2 {
-
+            //? if >=26.4 {
+            net.minecraft.client.renderer.state.MapRenderState mapRenderState = new net.minecraft.client.renderer.state.MapRenderState();
+            client.getMapRenderer().extractRenderState(mapid, mapState, mapRenderState);
+            client.getMapRenderer().submit(mapRenderState, matrices, vertexConsumers, false, light);
+            //? } else if >= 1.21.2 {
+            /*
             net.minecraft.client.renderer.state.MapRenderState mapRenderState = new net.minecraft.client.renderer.state.MapRenderState();
             client.getMapRenderer().extractRenderState(mapid, mapState, mapRenderState);
             client.getMapRenderer().render(mapRenderState, matrices, vertexConsumers, false, light);
+             */
             //? } else if >= 1.17.0 {
 
             /*client.gameRenderer.getMapRenderer().render(matrices, vertexConsumers, mapid, mapState, false, light);
