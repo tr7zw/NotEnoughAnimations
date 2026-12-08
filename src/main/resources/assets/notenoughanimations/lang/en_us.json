@@ -92,6 +92,8 @@
     "text.nea.holdUpTarget.CAMERA": "Camera",
     "text.nea.holdUpCameraOffset": "Hold Up Camera Offset",
     "text.nea.holdUpCameraOffset.tooltip": "Modify how much the arm is offset to the sides when holding up items in Camera mode",
+    "text.nea.enable.holdupLockToFP": "Hold Up Lock To FP",
+    "text.nea.enable.holdupLockToFP.tooltip": "Locks the hold up effect to first person view, excluding any 3rd person view.",
     "text.nea.enable.holdUpOnlySelf": "Hold Up Only Self",
     "text.nea.enable.holdUpOnlySelf.tooltip": "Only apply the hold up effect to the own player, not other players",
     "text.nea.enable.limitRotationLockToFP": "Limit Rotation Lock To FP",

@@ -140,6 +140,8 @@ public class ConfigScreenProvider {
             options.add(getSplitLine("text.nea.line.holdup"));
             options.add(getEnumOption("text.nea.holdUpItemsMode", HoldUpModes.class,
                     () -> NEABaseMod.config.holdUpItemsMode, b -> NEABaseMod.config.holdUpItemsMode = b));
+            options.add(getOnOffOption("text.nea.enable.holdupLockToFP", () -> NEABaseMod.config.holdupLockToFP,
+                    b -> NEABaseMod.config.holdupLockToFP = b));
             //? if >= 1.21.11 {
             options.add(getBooleanOption("text.nea.animateLanterns", () -> NEABaseMod.config.animateLanterns,
                     b -> NEABaseMod.config.animateLanterns = b));

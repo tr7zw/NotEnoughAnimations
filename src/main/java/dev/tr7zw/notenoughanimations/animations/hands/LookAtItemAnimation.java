@@ -45,6 +45,10 @@ public class LookAtItemAnimation extends BasicAnimation {
         if (NEABaseMod.config.holdUpOnlySelf && entity != Minecraft.getInstance().player) {
             return false;
         }
+        if (NEABaseMod.config.holdupLockToFP && (entity != Minecraft.getInstance().player
+                || !Minecraft.getInstance().options.getCameraType().isFirstPerson())) {
+            return false;
+        }
         boolean allItems = NEABaseMod.config.holdUpItemsMode == HoldUpModes.ALL;
         ItemStack itemInRightHand = entity.getItemInHand(
                 entity.getMainArm() == HumanoidArm.LEFT ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);

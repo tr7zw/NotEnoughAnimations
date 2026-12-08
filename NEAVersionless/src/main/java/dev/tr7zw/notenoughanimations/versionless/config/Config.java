@@ -74,4 +74,5 @@ public class Config {
             "minecraft:oxidized_copper_lantern", "minecraft:copper_lantern"));
     public float maxBlockingAngle = 15.0f;
     public float maxNormalAngle = 50.0f;
+    public boolean holdupLockToFP = false;
 }
